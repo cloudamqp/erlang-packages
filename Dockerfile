@@ -90,7 +90,7 @@ RUN if [ -z "$rabbitmq_version" ]; then \
     fi && \
     curl -fLO --retry 3 https://github.com/rabbitmq/rabbitmq-server/releases/download/v${rabbitmq_version}/rabbitmq-server_${rabbitmq_version}-1_all.deb
 COPY --from=builder /tmp/erlang/*.deb .
-RUN apt-get install -y ./*.deb
+RUN apt-get update && apt-get install -y ./*.deb
 RUN erl -noshell -eval 'io:format("~p", [ssl:versions()]), init:stop().'
 # rabbitmq-server runs in the foreground; start it detached, wait for boot, stop.
 # await_startup exits non-zero right away until the node has registered, so retry it
