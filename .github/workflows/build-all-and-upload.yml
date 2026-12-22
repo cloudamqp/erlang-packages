@@ -4,7 +4,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: '30 8 * * 1-5' # 08:30 mon-fri
+    - cron: '0 20 * * 1-5' # 20:00 UTC mon-fri
   push:
     branches:
       - main
